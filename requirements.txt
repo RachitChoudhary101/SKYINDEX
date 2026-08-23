@@ -1,0 +1,25 @@
+# Python dependencies for the Real-Time Airfare CPI Index project.
+#
+# Install everything with:
+#     pip install -r requirements.txt
+#
+# ">=" means "this version or newer". We use minimum versions rather than
+# exact pins (like "==2.2.3") on purpose: exact pins are the single most
+# common reason "pip install" fails on a fresh laptop the night before a
+# demo, because pip can't find a prebuilt package for that exact combination
+# of version and Python. Minimums install cleanly on Python 3.9 - 3.13.
+
+# --- Core data work ---
+pandas>=2.0            # the table/DataFrame library; does all cleaning + grouping
+numpy>=1.24            # numeric maths; we use it for geometric means and random data
+
+# --- Dashboard ---
+# streamlit >=1.49 specifically: that's when width="stretch" replaced the older
+# use_container_width=True argument, and app.py uses the newer form throughout.
+streamlit>=1.49       # turns a Python script into a web dashboard
+plotly>=5.18          # interactive charts (hover tooltips, zoom) inside Streamlit
+
+# --- Live scraper proof-of-concept (optional but included) ---
+requests>=2.31         # fetches a web page over HTTP
+beautifulsoup4>=4.12   # parses the HTML that comes back
+lxml>=5.0              # a fast HTML parser that BeautifulSoup uses under the hood

@@ -1,0 +1,13 @@
+type,step,rows_before,rows_after,rows_removed,pct_removed,detail
+transform,1. parse dates,,,0,0.0,4 source-specific date formats -> 1 datetime type (parsed per source to avoid DD/MM vs MM/DD ambiguity)
+filter,   drop bad dates,91347.0,91347.0,0,0.0,unparseable date strings
+transform,2. normalize routes,,,0,0.0,120 distinct raw route spellings -> 6 canonical codes
+filter,   drop bad routes,91347.0,91347.0,0,0.0,unrecognised route names
+transform,3. normalize airlines,,,0,0.0,71 distinct raw airline spellings -> 5 IATA codes
+filter,   drop bad airlines,91347.0,90411.0,936,1.02,missing/unknown airline
+transform,4. parse prices,,,0,0.0,"4 price formats -> float INR; 4,482 USD rows converted at 83.5"
+filter,   drop bad prices,90411.0,88720.0,1691,1.87,blank or unparseable price
+filter,5. filter to basket,88720.0,88720.0,0,0.0,route or booking window outside CPI basket
+filter,6. deduplicate,88720.0,82584.0,6136,6.92,same flight listed on multiple sources (collected observations kept over simulated ones)
+filter,7. plausibility bounds,82584.0,81540.0,1044,1.26,"outside Rs 1,200-35,000"
+filter,8. MAD outliers,81540.0,80005.0,1535,1.88,beyond 3.5 robust SDs of route/day median

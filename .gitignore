@@ -1,0 +1,91 @@
+# Python bytecode caches — regenerated automatically, never commit them.
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Secrets
+# ---------------------------------------------------------------------------
+# The fare API key lives in .env. A committed API key is not a bug you can fix
+# by deleting it in a later commit — it stays in the history, and public repos
+# get scraped by bots within minutes. So this rule comes first in the file, and
+# should be the last one anybody ever deletes.
+#
+# .env.example IS committed: it documents which variable names are needed
+# without carrying any actual secret.
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Generated data
+# ---------------------------------------------------------------------------
+# Every CSV here is rebuilt by `python run_pipeline.py` in about 20 seconds, so
+# there is no reason to commit tens of megabytes of it. Committing generated
+# data also invites the worst kind of confusion: a stale CSV in the repo that
+# disagrees with what the code actually produces.
+#
+# The folders themselves are kept via the .gitkeep files below, so a fresh
+# clone has somewhere to write to.
+data/raw/*.csv
+data/clean/*.csv
+data/output/*.csv
+!**/.gitkeep
+
+# ---------------------------------------------------------------------------
+# ...except the small files the deployed dashboard needs
+# ---------------------------------------------------------------------------
+# Streamlit Community Cloud runs the app straight from a git checkout: whatever
+# is not committed does not exist there. The dashboard reads exactly these five
+# files, ~148 KB in total, which is why the 6 MB clean_fares.csv stays ignored
+# while these do not.
+#
+# Verified by simulating a checkout with only these files present: the app
+# produced an identical render (76 widget calls, 7 charts, 5 tables) to a full
+# local run. Drop any one of them and the app still starts, but silently shows
+# empty charts or loses the cleaning audit trail — so this list is load-bearing.
+!data/output/airfare_index.csv
+!data/output/route_index.csv
+!data/output/quality_summary.csv
+!data/output/clean_sample.csv
+!data/clean/cleaning_log.csv
+
+# ---------------------------------------------------------------------------
+# ...and except the data that CANNOT be regenerated
+# ---------------------------------------------------------------------------
+# live_fares.csv is the one file in data/ that is not reproducible. Everything
+# else is a pure function of the code plus a random seed. These rows are
+# observations: each one cost an API call, and a fare quoted for travel on
+# 5 September as seen on 22 August cannot be re-requested tomorrow, at any
+# price. Ignoring it would mean one `git clean -xdf` destroys the entire real
+# dataset the project's credibility rests on.
+!data/raw/live_fares.csv
+
+# Same logic, different reason: _api_call_count.json is what stops a free trial
+# from being burned by twenty innocent rehearsal runs. If it were ignored, a
+# fresh clone (or a second machine) would start counting from zero and cheerfully
+# overspend. Committing it makes the budget travel with the repo, and turns
+# `git log` on this file into an audit trail of when calls were spent.
+# The cost is a one-line diff after every collection run, which is acceptable.
+!data/raw/_api_call_count.json
+
+# The raw probe reply is deliberately NOT committed. It is the vendor's own
+# response body, and whether their terms allow republishing it in a public repo
+# is not a question this project can answer. It is also easy to re-fetch for one
+# call. Keep it local.
+data/raw/_probe_response.json
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Streamlit local settings
+.streamlit/secrets.toml

@@ -1,0 +1,42 @@
+{
+  "calls_made": 7,
+  "first_call": "2026-08-23T19:15:31",
+  "last_call": "2026-08-23T19:20:59",
+  "runs": [
+    {
+      "at": "2026-08-23T19:15:31",
+      "calls": 1,
+      "note": "flightapi DEL-BOM 2026-09-06"
+    },
+    {
+      "at": "2026-08-23T19:19:53",
+      "calls": 1,
+      "note": "flightapi DEL-BOM 2026-09-06"
+    },
+    {
+      "at": "2026-08-23T19:20:04",
+      "calls": 1,
+      "note": "flightapi DEL-BLR 2026-09-06"
+    },
+    {
+      "at": "2026-08-23T19:20:25",
+      "calls": 1,
+      "note": "flightapi BOM-BLR 2026-09-06"
+    },
+    {
+      "at": "2026-08-23T19:20:32",
+      "calls": 1,
+      "note": "flightapi DEL-CCU 2026-09-06"
+    },
+    {
+      "at": "2026-08-23T19:20:44",
+      "calls": 1,
+      "note": "flightapi DEL-MAA 2026-09-06"
+    },
+    {
+      "at": "2026-08-23T19:20:59",
+      "calls": 1,
+      "note": "flightapi BOM-HYD 2026-09-06"
+    }
+  ]
+}

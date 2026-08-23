@@ -1,0 +1,29 @@
+# Streamlit configuration, committed on purpose.
+#
+# Without this file the deployed app inherits whatever theme the viewer's
+# browser happens to prefer, so a judge in dark mode sees dark-mode Streamlit
+# chrome wrapped around light-background Plotly charts. Pinning the theme means
+# the deployed app looks the same for everyone, which is the only version you can
+# actually rehearse against.
+#
+# The colours match the constants at the top of app.py. If you change one, change
+# both — there is no way to import a Python constant into a TOML file.
+
+[theme]
+base = "dark"
+primaryColor = "#FFFFFF"            # matches app.py's monochrome accent — buttons, slider handles, focus rings
+backgroundColor = "#0A0A0C"
+secondaryBackgroundColor = "#151517"  # sidebar and table headers
+textColor = "#F5F5F5"
+font = "sans serif"
+
+[server]
+# The dashboard reads CSVs off disk at startup and never accepts an upload, so
+# the default 200 MB upload limit is just a larger attack surface than needed.
+maxUploadSize = 5
+
+[browser]
+# Streamlit phones home with anonymous usage statistics by default. Harmless,
+# but a public MoSPI-facing demo should not send anything anywhere it doesn't
+# have to, and it's one less thing to explain if anyone asks.
+gatherUsageStats = false
